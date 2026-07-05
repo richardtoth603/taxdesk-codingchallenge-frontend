@@ -21,3 +21,16 @@ INV-2026-0002,2026-06-03,Smith Ltd.,50000,0.18,59000
 | `NetAmount` | Decimal | Net amount (`.` or `,` as separator) |
 | `VatRate` | `0.27` or `27` | VAT rate as fraction or percentage |
 | `GrossAmount` | Decimal | *(Optional)* Gross amount; auto-computed if omitted |
+
+
+### Frontend Security
+
+- **Client-side validation** (`api/vatApi.ts`)
+  - Type and size checks for UX convenience
+  - **Never replaces** backend validation — always redundant, never primary
+  - Client checks can always be bypassed
+
+- **XSS prevention:**
+  - All rendered numbers/text use React's automatic escaping
+  - No `dangerouslySetInnerHTML` anywhere
+  - Parsed CSV content cannot inject markup
