@@ -1,5 +1,5 @@
 # Frontend
-React + TypeScript + Vite client for the VAT Declaration Processor.
+React + TypeScript + Vite client for the VAT Declaration Processor. Using React Query for API handling + Tailwind with ShadCn for UI
 
 ## 📥 Input File Format
 
